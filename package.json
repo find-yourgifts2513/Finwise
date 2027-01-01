@@ -1,0 +1,13 @@
+{
+  "name": "finwise-ai",
+  "version": "1.0.0",
+  "description": "FinWise AI – Smart Financial Literacy & Budget Planner",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "test:backend": "cd backend && npm test"
+  },
+  "keywords": ["fintech", "budget-planner", "financial-literacy", "ai-assistant", "mern"],
+  "license": "MIT"
+}
