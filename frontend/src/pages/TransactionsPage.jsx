@@ -274,9 +274,9 @@ export default function TransactionsPage() {
 
         {/* Filters & Transaction History */}
         <div className="card-surface p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <h2 className="text-base font-bold">Transaction History</h2>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2.5 w-full lg:w-auto">
               <div className="relative">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                 <input
@@ -284,13 +284,13 @@ export default function TransactionsPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search..."
-                  className="input-field pl-9 py-2 text-sm w-44"
+                  className="input-field pl-9 py-2 text-sm w-full"
                 />
               </div>
               <select
                 value={filterType}
                 onChange={(e) => setFilterType(e.target.value)}
-                className="input-field py-2 text-sm w-32"
+                className="input-field py-2 text-sm w-full"
               >
                 <option value="all">All Types</option>
                 <option value="expense">Expense</option>
@@ -299,7 +299,7 @@ export default function TransactionsPage() {
               <select
                 value={filterCategory}
                 onChange={(e) => setFilterCategory(e.target.value)}
-                className="input-field py-2 text-sm w-36"
+                className="input-field py-2 text-sm w-full"
               >
                 <option value="All">All Categories</option>
                 {[...new Set([...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES])].map((c) => (
@@ -312,14 +312,14 @@ export default function TransactionsPage() {
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="input-field py-2 text-sm w-36"
+                className="input-field py-2 text-sm w-full"
                 title="Start date"
               />
               <input
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="input-field py-2 text-sm w-36"
+                className="input-field py-2 text-sm w-full"
                 title="End date"
               />
             </div>

@@ -27,6 +27,9 @@ export default function SettingsPage() {
 
   const [passwords, setPasswords] = useState({ currentPassword: '', newPassword: '' });
   const [saving, setSaving] = useState(false);
+  const [changingPassword, setChangingPassword] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   const handleSaveProfile = async (e) => {
     e.preventDefault();
@@ -52,12 +55,18 @@ export default function SettingsPage() {
 
   const handleChangePassword = async (e) => {
     e.preventDefault();
+    if (passwords.newPassword.length < 6) {
+      return toast.error('New password must be at least 6 characters.');
+    }
+    setChangingPassword(true);
     try {
       await api.put('/auth/password', passwords);
       toast.success('Password changed successfully!');
       setPasswords({ currentPassword: '', newPassword: '' });
     } catch (err) {
       toast.error(err.response?.data?.message || 'Could not change password.');
+    } finally {
+      setChangingPassword(false);
     }
   };
 
@@ -78,16 +87,16 @@ export default function SettingsPage() {
   };
 
   const handleDeleteAccount = async () => {
-    if (!window.confirm('Are you sure? This will permanently delete your account and all financial data.')) {
-      return;
-    }
+    setDeleting(true);
     try {
       await api.delete('/auth/account');
       logout();
       toast.success('Account deleted.');
       navigate('/');
-    } catch {
-      toast.error('Failed to delete account.');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to delete account.');
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -231,35 +240,64 @@ export default function SettingsPage() {
               required
             />
           </div>
-          <button type="submit" className="btn-primary text-sm">
-            Update Password
+          <button type="submit" disabled={changingPassword} className="btn-primary text-sm">
+            {changingPassword ? 'Updating...' : 'Update Password'}
           </button>
         </form>
 
         {/* Data Export & Account Deletion */}
-        <div className="card-surface p-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="text-base font-bold">Data Export & Account Management</h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Download your complete FinWise financial records or permanently delete your account.
-            </p>
+        <div className="card-surface p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="text-base font-bold">Data Export & Account Management</h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Download your complete FinWise financial records or permanently delete your account.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={handleExport}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
+              >
+                <Download className="w-4 h-4" /> Export JSON Data
+              </button>
+              {!confirmDelete && (
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(true)}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold"
+                >
+                  <Trash2 className="w-4 h-4" /> Delete Account
+                </button>
+              )}
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={handleExport}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
-            >
-              <Download className="w-4 h-4" /> Export JSON Data
-            </button>
-            <button
-              type="button"
-              onClick={handleDeleteAccount}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold"
-            >
-              <Trash2 className="w-4 h-4" /> Delete Account
-            </button>
-          </div>
+
+          {confirmDelete && (
+            <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p className="text-xs text-rose-700 dark:text-rose-200 font-medium">
+                This will permanently delete your account and all financial records. This action cannot be undone.
+              </p>
+              <div className="flex gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(false)}
+                  className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={deleting}
+                  onClick={handleDeleteAccount}
+                  className="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold disabled:opacity-60"
+                >
+                  {deleting ? 'Deleting...' : 'Confirm Delete'}
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </DashboardLayout>

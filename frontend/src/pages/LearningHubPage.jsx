@@ -12,6 +12,7 @@ export default function LearningHubPage() {
   const [answers, setAnswers] = useState([]);
   const [quizResult, setQuizResult] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [submittingQuiz, setSubmittingQuiz] = useState(false);
 
   const fetchModules = async () => {
     try {
@@ -41,6 +42,7 @@ export default function LearningHubPage() {
     if (answers.some((a) => a === null)) {
       return toast.error('Please answer every question before submitting.');
     }
+    setSubmittingQuiz(true);
     try {
       const res = await api.post('/learning/progress', {
         moduleNumber: selected.moduleNumber,
@@ -55,6 +57,8 @@ export default function LearningHubPage() {
       fetchModules();
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to submit quiz.');
+    } finally {
+      setSubmittingQuiz(false);
     }
   };
 
@@ -222,8 +226,8 @@ export default function LearningHubPage() {
                       )}
                     </div>
                   ))}
-                  <button type="submit" className="btn-emerald w-full">
-                    Submit Quiz & Claim Badge
+                  <button type="submit" disabled={submittingQuiz} className="btn-emerald w-full">
+                    {submittingQuiz ? 'Submitting...' : 'Submit Quiz & Claim Badge'}
                   </button>
                 </form>
               </div>

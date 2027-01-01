@@ -69,13 +69,23 @@ export default function Navbar() {
           )}
         </div>
 
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200"
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+          </button>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200"
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
@@ -92,18 +102,27 @@ export default function Navbar() {
           ))}
           <div className="pt-2 flex items-center gap-3">
             {user ? (
-              <Link to="/dashboard" className="btn-emerald w-full text-sm">
+              <Link
+                to="/dashboard"
+                onClick={() => setMobileOpen(false)}
+                className="btn-emerald w-full text-sm"
+              >
                 Go to Dashboard
               </Link>
             ) : (
               <>
                 <Link
                   to="/login"
+                  onClick={() => setMobileOpen(false)}
                   className="flex-1 text-center py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold"
                 >
                   Login
                 </Link>
-                <Link to="/register" className="flex-1 btn-primary text-sm">
+                <Link
+                  to="/register"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex-1 btn-primary text-sm"
+                >
                   Sign Up
                 </Link>
               </>

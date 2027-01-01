@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, TrendingUp, User, Mail, Lock } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 
 export default function RegisterPage() {
+  useEffect(() => {
+    document.title = 'Create Account | FinWise AI';
+  }, []);
   const [form, setForm] = useState({
     fullName: '',
     email: '',

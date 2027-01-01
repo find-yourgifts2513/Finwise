@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 
 export default function PrivacyPolicyPage() {
+  useEffect(() => {
+    document.title = 'Privacy Policy | FinWise AI';
+  }, []);
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 px-4">
       <div className="max-w-3xl mx-auto card-surface p-8 space-y-6">

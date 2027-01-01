@@ -82,7 +82,7 @@ export default function CalculatorsPage() {
           <select
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
-            className="input-field w-44 py-2 text-sm"
+            className="input-field w-full sm:w-44 py-2 text-sm"
             aria-label="Calculator currency"
           >
             {Object.entries(CURRENCIES).map(([code, info]) => (
@@ -128,7 +128,7 @@ export default function CalculatorsPage() {
             </form>
 
             <div className="lg:col-span-2 card-surface p-6 space-y-5">
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800">
                   <p className="text-xs text-slate-500">Total Contributed</p>
                   <p className="text-lg font-bold">{formatCurrency(savRes.totalContributed, currency)}</p>
@@ -209,7 +209,7 @@ export default function CalculatorsPage() {
             </form>
 
             <div className="lg:col-span-2 card-surface p-6 space-y-5">
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-4 rounded-xl bg-navy-50 dark:bg-slate-800">
                   <p className="text-xs text-slate-500">Monthly EMI</p>
                   <p className="text-lg font-bold text-navy-600 dark:text-sky-400">
@@ -271,7 +271,7 @@ export default function CalculatorsPage() {
             </form>
 
             <div className="lg:col-span-2 card-surface p-6 space-y-5">
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800">
                   <p className="text-xs text-slate-500">Principal</p>
                   <p className="text-lg font-bold">{formatCurrency(siRes.principal, currency)}</p>
@@ -338,7 +338,7 @@ export default function CalculatorsPage() {
             </form>
 
             <div className="lg:col-span-2 card-surface p-6 space-y-5">
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800">
                   <p className="text-xs text-slate-500">Principal</p>
                   <p className="text-lg font-bold">{formatCurrency(ciRes.principal, currency)}</p>
@@ -397,7 +397,7 @@ export default function CalculatorsPage() {
             </form>
 
             <div className="lg:col-span-2 card-surface p-6 space-y-5">
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800">
                   <p className="text-xs text-slate-500">Total Invested</p>
                   <p className="text-lg font-bold">{formatCurrency(sipRes.totalInvested, currency)}</p>
@@ -457,7 +457,7 @@ export default function CalculatorsPage() {
             </form>
 
             <div className="lg:col-span-2 card-surface p-6 space-y-5">
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-4 rounded-xl bg-navy-50 dark:bg-slate-800">
                   <p className="text-xs text-slate-500">Recommended Target</p>
                   <p className="text-lg font-bold text-navy-600 dark:text-sky-400">

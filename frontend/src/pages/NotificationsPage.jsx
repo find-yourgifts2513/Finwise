@@ -25,19 +25,33 @@ export default function NotificationsPage() {
   }, []);
 
   const markRead = async (id) => {
-    await api.put(`/notifications/${id}/read`);
-    fetchNotifications();
+    try {
+      await api.put(`/notifications/${id}/read`);
+      toast.success('Alert marked as read.');
+      fetchNotifications();
+    } catch {
+      toast.error('Failed to mark alert as read.');
+    }
   };
 
   const markAll = async () => {
-    await api.put('/notifications/read-all');
-    toast.success('All alerts marked as read.');
-    fetchNotifications();
+    try {
+      await api.put('/notifications/read-all');
+      toast.success('All alerts marked as read.');
+      fetchNotifications();
+    } catch {
+      toast.error('Failed to mark all alerts as read.');
+    }
   };
 
   const removeAlert = async (id) => {
-    await api.delete(`/notifications/${id}`);
-    fetchNotifications();
+    try {
+      await api.delete(`/notifications/${id}`);
+      toast.success('Alert removed.');
+      fetchNotifications();
+    } catch {
+      toast.error('Failed to remove alert.');
+    }
   };
 
   return (

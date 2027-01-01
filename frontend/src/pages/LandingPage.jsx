@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   TrendingUp,
+  Mail,
 } from 'lucide-react';
 import Navbar from '../components/landing/Navbar';
 import HeroIllustration from '../components/landing/HeroIllustration';
@@ -68,8 +69,12 @@ const DEMO_TESTIMONIALS = [
 ];
 
 export default function LandingPage() {
+  useEffect(() => {
+    document.title = 'FinWise AI – Smart Financial Literacy & Budget Planner';
+  }, []);
+
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-x-hidden">
       <Navbar />
 
       {/* Hero Section */}
@@ -229,21 +234,27 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer className="bg-navy-900 text-slate-300 py-10 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+          <Link to="/" className="flex items-center gap-2 hover:opacity-90 transition">
             <TrendingUp className="w-5 h-5 text-emerald-400" />
             <span className="font-bold text-white">FinWise AI</span>
             <span className="text-xs text-slate-400">• Educational Financial Literacy Platform</span>
-          </div>
-          <div className="flex items-center gap-6 text-sm">
+          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-5 text-sm">
             <Link to="/privacy" className="hover:text-white transition">
               Privacy Policy
             </Link>
-            <a href="mailto:support@finwise-ai.example" className="hover:text-white transition">
-              Contact
+            <a
+              href="mailto:contact@finwiseai.app"
+              className="inline-flex items-center gap-1.5 hover:text-white transition"
+            >
+              <Mail className="w-4 h-4 text-emerald-400" /> contact@finwiseai.app
             </a>
             <Link to="/login" className="hover:text-white transition">
               Login
+            </Link>
+            <Link to="/register" className="hover:text-white transition">
+              Sign Up
             </Link>
           </div>
         </div>

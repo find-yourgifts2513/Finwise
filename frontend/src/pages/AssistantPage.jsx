@@ -128,7 +128,7 @@ export default function AssistantPage() {
                   </div>
                 )}
                 <div
-                  className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm whitespace-pre-wrap leading-relaxed ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-wrap break-words leading-relaxed ${
                     m.role === 'user'
                       ? 'bg-navy-600 text-white'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100'

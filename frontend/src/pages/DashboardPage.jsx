@@ -216,7 +216,7 @@ export default function DashboardPage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               {[
                 { label: 'Savings Rate', val: healthScore.breakdown.savingsRateScore },
                 { label: 'Budget Adherence', val: healthScore.breakdown.budgetAdherenceScore },

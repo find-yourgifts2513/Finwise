@@ -93,13 +93,13 @@ export default function BudgetPlannerPage() {
         {/* Income & 50/30/20 Rule Config */}
         <div className="grid lg:grid-cols-2 gap-6">
           <div className="card-surface p-6 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-base font-bold">Monthly Income & Period</h2>
               <input
                 type="month"
                 value={month}
                 onChange={(e) => setMonth(e.target.value)}
-                className="input-field w-40 py-1.5 text-sm"
+                className="input-field w-full sm:w-40 py-1.5 text-sm"
               />
             </div>
 
@@ -126,7 +126,7 @@ export default function BudgetPlannerPage() {
                   Total: {ruleTotal}%
                 </span>
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
                   { key: 'needs', label: 'Needs %' },
                   { key: 'wants', label: 'Wants %' },
@@ -152,7 +152,7 @@ export default function BudgetPlannerPage() {
           <div className="card-surface p-6 flex flex-col justify-between">
             <div>
               <h2 className="text-base font-bold mb-4">Recommended Budget Allocation</h2>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="p-4 rounded-xl bg-navy-50 dark:bg-slate-800">
                   <p className="text-xs text-slate-500">Needs ({rule.needs}%)</p>
                   <p className="text-lg font-bold text-navy-600 dark:text-sky-400 mt-1">
@@ -175,7 +175,7 @@ export default function BudgetPlannerPage() {
             </div>
 
             {summary && (
-              <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-3 gap-3 text-xs">
+              <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div>
                   <span className="text-slate-400">Total Planned</span>
                   <p className="font-bold text-sm">{formatCurrency(summary.totalPlanned, currency)}</p>
