@@ -23,9 +23,11 @@ app.use(helmet());
 
 // CORS configuration
 const allowedOrigins = [
-  process.env.CLIENT_URL || 'http://localhost:5173',
+  process.env.CLIENT_URL,
+  'http://localhost:5173',
   'http://127.0.0.1:5173',
-];
+].filter(Boolean);
+
 app.use(
   cors({
     origin: (origin, callback) => {
@@ -38,7 +40,6 @@ app.use(
     credentials: true,
   })
 );
-
 // Rate limiting
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
